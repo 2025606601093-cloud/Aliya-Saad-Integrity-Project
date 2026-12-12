@@ -1,0 +1,282 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background: #042c20;
+    color: white;
+    overflow: hidden;
+}
+
+.presentation {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    background:
+        radial-gradient(circle at 15% 20%, #d5b65b35, transparent 30%),
+        radial-gradient(circle at 85% 80%, #188b5935, transparent 35%),
+        linear-gradient(135deg, #073e2c, #021e17);
+}
+
+.scene {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.08);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.5s ease,
+        visibility 1.2s;
+}
+
+.scene.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    z-index: 2;
+}
+
+.scene-content {
+    width: min(100%, 950px);
+    max-height: 90vh;
+    overflow: auto;
+    padding: 35px;
+    border: 1px solid #d6b65b88;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #0c563cdd, #042e21ed);
+    box-shadow: 0 20px 70px #0008;
+    animation: appear 1.5s ease;
+}
+
+.small-title {
+    color: #e9cc79;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 75px);
+    line-height: 1.4;
+    font-weight: 900;
+    margin: 15px 0;
+}
+
+h1 span {
+    color: #e7c76e;
+}
+
+h2 {
+    color: #f0d68d;
+    font-size: clamp(22px, 4vw, 34px);
+    margin: 15px 0;
+}
+
+p {
+    font-size: clamp(17px, 2.5vw, 23px);
+    line-height: 1.9;
+}
+
+.flag {
+    font-size: 75px;
+    margin-bottom: 15px;
+    animation: wave 3s infinite ease-in-out;
+}
+
+.line {
+    height: 4px;
+    width: 130px;
+    background: #e8c76f;
+    margin: 25px auto;
+    border-radius: 20px;
+}
+
+.symbol {
+    font-size: 100px;
+    margin: 20px;
+    animation: float 3s infinite ease-in-out;
+}
+
+.paragraph {
+    max-width: 750px;
+    margin: 20px auto;
+    line-height: 2.1;
+    color: #f6f1df;
+}
+
+.gold {
+    color: #e9cb77;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.card {
+    background: #ffffff12;
+    border: 1px solid #e5c87599;
+    border-radius: 20px;
+    padding: 22px 12px;
+    animation: float 4s infinite ease-in-out;
+}
+
+.card:nth-child(2) {
+    animation-delay: .5s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 1s;
+}
+
+.card span {
+    font-size: 50px;
+}
+
+.card h2 {
+    font-size: 25px;
+}
+
+.card p {
+    font-size: 17px;
+}
+
+.list {
+    max-width: 800px;
+    margin: 25px auto;
+    text-align: right;
+}
+
+.list p {
+    padding: 13px 18px;
+    margin: 12px 0;
+    background: #ffffff12;
+    border-right: 4px solid #e7c76e;
+    border-radius: 10px;
+    animation: slideIn .8s both;
+}
+
+.list p:nth-child(2) { animation-delay: .2s; }
+.list p:nth-child(3) { animation-delay: .4s; }
+.list p:nth-child(4) { animation-delay: .6s; }
+.list p:nth-child(5) { animation-delay: .8s; }
+
+.final-scene {
+    background:
+        radial-gradient(circle, #1a754e, #03291d);
+}
+
+.final-message {
+    font-size: clamp(20px, 3vw, 29px);
+    line-height: 2.1;
+    color: #f5e7bc;
+    margin: 25px auto;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes wave {
+    0%, 100% {
+        transform: rotate(-3deg);
+    }
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+@media (max-width: 600px) {
+    .scene {
+        padding: 12px;
+    }
+
+    .scene-content {
+        padding: 22px 14px;
+        max-height: 92vh;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    .card span {
+        font-size: 35px;
+    }
+
+    .card p {
+        font-size: 15px;
+    }
+
+    .flag {
+        font-size: 55px;
+    }
+
+    .list p {
+        padding: 10px;
+        font-size: 16px;
+    }
+}
+.student-name {
+    color: #d4af37;
+    font-size: 42px;
+    margin: 25px 0;
+    animation: fadeIn 2s ease;
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+.subtitle {
+    color: white;
+    font-size: 24px;
+}
+
+.vision {
+    color: #ffffff;
+    font-size: 22px;
+    margin-top: 20px;
+}
